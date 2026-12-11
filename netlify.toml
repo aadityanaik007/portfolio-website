@@ -7,3 +7,8 @@
 [build.environment]
   # Next.js 16 needs Node.js 20.9 or newer.
   NODE_VERSION = "22"
+
+# Netlify's Next.js runtime. Without it, .next is uploaded as plain files and every page 404s.
+# (This site started as a Create React App site, so Netlify did not switch it on by itself.)
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
