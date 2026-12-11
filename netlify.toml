@@ -1,0 +1,9 @@
+# Netlify build settings. Values here override the ones in the Netlify UI.
+[build]
+  command = "npm run build"
+  # Next.js builds into .next; Netlify's Next.js runtime turns it into the deployed site.
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 needs Node.js 20.9 or newer.
+  NODE_VERSION = "22"

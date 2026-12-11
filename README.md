@@ -13,6 +13,8 @@ npm run lint
 ```
 
 Deploy by importing the repository into Vercel; no extra configuration is needed.
+On Netlify, `netlify.toml` sets the Node.js version (Next.js 16 needs 20.9 or newer) and the
+`.next` publish folder, so leave the build settings in the Netlify UI at their defaults.
 
 ## Where things live
 

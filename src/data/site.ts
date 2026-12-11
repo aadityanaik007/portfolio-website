@@ -75,9 +75,14 @@ export const site = {
   ],
 } as const;
 
-/** Absolute site URL, used for SEO metadata. Set NEXT_PUBLIC_SITE_URL once you have a domain. */
+/**
+ * Absolute site URL, used for SEO metadata, the sitemap and link previews (server only).
+ * Set NEXT_PUBLIC_SITE_URL once you have a custom domain. Otherwise Vercel and Netlify
+ * builds use the production address those hosts provide.
+ */
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+    : // Netlify sets URL to the site's main address during builds.
+      (process.env.NETLIFY === "true" && process.env.URL) || "http://localhost:3000");
