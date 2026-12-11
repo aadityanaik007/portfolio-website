@@ -58,15 +58,17 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <span className="type-caption absolute left-3 top-3 text-muted">
             {project.inspiredBy ? "Paper-inspired" : "Build"}
           </span>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${project.title} on GitHub (opens in a new tab)`}
-            className="absolute right-3 top-3 z-10 grid size-10 place-items-center rounded-md border border-line bg-bg/80 transition-colors hover:border-accent hover:bg-accent hover:text-accent-contrast"
-          >
-            <GitHubIcon size={17} />
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} on GitHub (opens in a new tab)`}
+              className="absolute right-3 top-3 z-10 grid size-10 place-items-center rounded-md border border-line bg-bg/80 transition-colors hover:border-accent hover:bg-accent hover:text-accent-contrast"
+            >
+              <GitHubIcon size={17} />
+            </a>
+          )}
         </div>
 
         {/* The link's ::after stretches over the whole card. Nothing between it and the

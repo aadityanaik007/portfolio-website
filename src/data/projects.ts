@@ -12,10 +12,10 @@ export type ResearchInspiration = {
   year: number;
   /** Link to arXiv or the publisher. Anything that isn't an http(s) URL is shown as "link coming soon". */
   paperUrl: string;
-  /** A short personal note on what caught your interest. */
-  whyItIntrigued: string;
-  /** Which part of the paper the project builds on, and what you changed or extended. */
-  whatIImplemented: string;
+  /** A short personal note on what caught your interest. Hidden when left out. */
+  whyItIntrigued?: string;
+  /** Which part of the paper the project builds on, and what you changed or extended. Hidden when left out. */
+  whatIImplemented?: string;
 };
 
 export type Project = {
@@ -24,13 +24,14 @@ export type Project = {
   title: string;
   /** Shown on the home page card. */
   shortDescription: string;
-  githubUrl: string;
+  /** Leave out until the repo is public: the GitHub links are hidden without it. */
+  githubUrl?: string;
   liveUrl?: string;
   /** Only featured projects appear on the home page. */
   featured: boolean;
   /** Main technologies, shown as badges. */
   tags: string[];
-  /** A diagram defined as data (src/data/diagrams) or an image path in /public. */
+  /** A diagram defined as data (src/data/diagrams) or an image path in /public. The Architecture row is hidden without one. */
   architectureDiagram?: ArchitectureDiagramSource;
   /** Several diagrams with a switcher above them. Takes the place of `architectureDiagram`. */
   diagrams?: LabeledDiagram[];
@@ -138,6 +139,65 @@ export const projects: Project[] = [
       whatIImplemented:
         "The same split, using LLM agents instead of a fine-tuned model, plus security scanning and test writing.",
     },
+  },
+  {
+    slug: "agentic-financial-rag",
+    title: "Agentic RAG for Financial Document Analysis",
+    shortDescription:
+      "Multi-agent RAG that pulls structured data from SEC filings and answers questions with page-level citations.",
+    featured: true,
+    tags: ["Python", "LangGraph", "RAG", "Pydantic"],
+    summary:
+      "A LangGraph system that reads 10-K filings, extracts key figures and risk factors into typed records, and answers analyst questions with citations. Every answer is checked against its source before it's returned.",
+    techStack: ["Python", "LangChain", "LangGraph", "Chroma", "Pydantic"],
+    keyFeatures: [
+      "Section-aware ingestion of 20+ filings (Risk Factors, MD&A, financial statements).",
+      "Chroma retrieval filtered by company, year and section.",
+      "Questions are routed by type (lookup, comparison, calculation), with a calculator tool so the LLM never does math itself.",
+      "Query rewriting when retrieval misses.",
+      "Pydantic-validated extraction.",
+      "A final citation check that regenerates unsupported claims.",
+    ],
+    challenges: [
+      "Long filings with tables that lose structure when chunked.",
+      "Numbers that need exact matches, not semantic ones.",
+      "Stopping confident answers that the source doesn't support.",
+    ],
+    // Impact is hidden until the eval produces real numbers. PLACEHOLDERS from an earlier
+    // resume draft, not measured: 95% extraction accuracy; unsupported answers cut from
+    // 18% to 4%. Once measured, add them here as `impact: ["..."]`.
+    inspiredBy: {
+      paperTitle: "FinanceBench: A New Benchmark for Financial Question Answering",
+      shortName: "FinanceBench",
+      authors: "Islam et al.",
+      year: 2023,
+      paperUrl: "https://arxiv.org/abs/2311.11944",
+    },
+  },
+  {
+    slug: "patient-care-platform",
+    title: "Patient Care Management & Analytics Platform",
+    shortDescription:
+      "Full-stack app for care teams to track appointments, find preventive care gaps and view clinical metrics.",
+    featured: true,
+    tags: ["React", "TypeScript", "FastAPI", "PostgreSQL", "AWS"],
+    summary:
+      "A web app where care teams manage appointments, see which patients are overdue for preventive care, and track clinic metrics on a dashboard. It runs entirely on synthetic patient data, so there's no real health information.",
+    techStack: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Docker", "AWS"],
+    keyFeatures: [
+      "Appointment tracking.",
+      "A care-gap worklist driven by configurable rules, for example diabetic patients overdue for an A1c test.",
+      "Clinical metric charts.",
+      "Role-based views.",
+      "A containerized deploy on AWS.",
+    ],
+    challenges: [
+      "Keeping large patient lists fast.",
+      "Expressing care-gap rules as config instead of hard-coded logic.",
+      "Realistic data without real patients.",
+    ],
+    // Impact is hidden until measured, for example the load-time change from lazy
+    // loading and memoization. Add it here as `impact: ["..."]`.
   },
   {
     // Not featured: proves filtering works (it never appears on the home page or in the

@@ -14,6 +14,7 @@ import { sectionItems, ZigzagList, type ZigzagItem } from "./ZigzagList";
 export function ProjectDetail({ project }: { project: Project }) {
   const papers = papersOf(project);
   const hasLearnings = Boolean(project.learnings?.length);
+  const hasDiagram = Boolean(project.architectureDiagram || project.diagrams?.length);
 
   const sections: ZigzagItem[] = [
     {
@@ -73,27 +74,34 @@ export function ProjectDetail({ project }: { project: Project }) {
       titleTransitionName={`project-${project.slug}`}
       tags={project.tags}
       actions={
-        <>
-          <Magnetic>
-            <ButtonLink href={project.githubUrl} external variant="primary" icon={<GitHubIcon size={16} />}>
-              View on GitHub
-            </ButtonLink>
-          </Magnetic>
-          {project.liveUrl && (
-            <Magnetic>
-              <ButtonLink href={project.liveUrl} external icon={<ArrowUpRightIcon size={16} />}>
-                Live demo
-              </ButtonLink>
-            </Magnetic>
-          )}
-        </>
+        project.githubUrl || project.liveUrl ? (
+          <>
+            {project.githubUrl && (
+              <Magnetic>
+                <ButtonLink href={project.githubUrl} external variant="primary" icon={<GitHubIcon size={16} />}>
+                  View on GitHub
+                </ButtonLink>
+              </Magnetic>
+            )}
+            {project.liveUrl && (
+              <Magnetic>
+                <ButtonLink href={project.liveUrl} external icon={<ArrowUpRightIcon size={16} />}>
+                  Live demo
+                </ButtonLink>
+              </Magnetic>
+            )}
+          </>
+        ) : undefined
       }
     >
-      <ArchitectureSlot diagram={project.architectureDiagram} diagrams={project.diagrams} label={project.title} />
+      {/* No "coming soon" box: the Architecture row only appears once there's a diagram. */}
+      {hasDiagram && (
+        <ArchitectureSlot diagram={project.architectureDiagram} diagrams={project.diagrams} label={project.title} />
+      )}
       {project.workflows && project.workflows.length > 0 && (
         <WorkflowTabs workflows={project.workflows} label={project.title} />
       )}
-      <div className="mt-14 md:mt-20">
+      <div className={hasDiagram ? "mt-14 md:mt-20" : undefined}>
         <ZigzagList items={sections} />
       </div>
     </DetailShell>

@@ -32,11 +32,19 @@ export function ResearchContent({ papers }: { papers: ResearchInspiration[] }) {
             {paper.authors} · {paper.year}
           </p>
 
-          <h4 className="type-caption mt-5 text-accent-ink">Why it caught my eye</h4>
-          <p className="mt-2 leading-relaxed text-muted">{paper.whyItIntrigued}</p>
+          {paper.whyItIntrigued && (
+            <>
+              <h4 className="type-caption mt-5 text-accent-ink">Why it caught my eye</h4>
+              <p className="mt-2 leading-relaxed text-muted">{paper.whyItIntrigued}</p>
+            </>
+          )}
 
-          <h4 className="type-caption mt-5 text-accent-ink">What I built from it</h4>
-          <p className="mt-2 leading-relaxed text-muted">{paper.whatIImplemented}</p>
+          {paper.whatIImplemented && (
+            <>
+              <h4 className="type-caption mt-5 text-accent-ink">What I built from it</h4>
+              <p className="mt-2 leading-relaxed text-muted">{paper.whatIImplemented}</p>
+            </>
+          )}
         </div>
       ))}
     </div>
